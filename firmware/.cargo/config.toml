@@ -1,0 +1,19 @@
+[build]
+target = "xtensa-esp32-espidf"
+
+[target.'cfg(target_os = "espidf")']
+linker = "ldproxy"
+# 80 MHz: tested on an ESPDuino-32, builds packets 5% faster than 40 MHz.
+runner = "espflash flash --monitor --flash-freq 80mhz"
+rustflags = ["--cfg", "espidf_time64"]
+
+[unstable]
+build-std = ["std", "panic_abort"]
+
+[env]
+MCU = "esp32"
+ESP_IDF_VERSION = "v5.5.5"
+# Installs ESP-IDF under ~/.espressif instead of inside the project.
+ESP_IDF_TOOLS_INSTALL_DIR = "global"
+# Needed when the build output is outside the project folder.
+CARGO_WORKSPACE_DIR = { value = "", relative = true }

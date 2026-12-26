@@ -1,0 +1,33 @@
+[package]
+name = "nym-mini"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+license = "MIT"
+publish = false
+description = "Small Nym mixnet client for the ESP32: registers with a gateway and sends messages to a Nym address"
+
+[dependencies]
+# The Sphinx packet itself: same library and version as the official client.
+sphinx-packet = "=0.8.0"
+
+# Keys: ed25519 (identity and signatures), x25519 (key agreement)
+ed25519-dalek = { version = "3.0", features = ["rand_core"] }
+x25519-dalek = { version = "3.0", features = ["static_secrets"] }
+
+# Encryption: AES-256-GCM-SIV for the gateway connection, AES-128-CTR for message contents
+aes-gcm-siv = { version = "0.12", default-features = false, features = ["aes", "alloc"] }
+aes = "0.9"
+ctr = "0.10"
+
+# Key derivation: HKDF with blake3. blake3 1.8.4 does not work with hkdf 0.12;
+# the official client has the same upper bound for this reason.
+hkdf = "0.12"
+blake3 = { version = ">=1.7, <1.8.4", features = ["traits-preview"] }
+
+rand = "0.10"
+bs58 = "0.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Blocking WebSocket, without tokio. TLS is off: the caller opens the stream.
+tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }

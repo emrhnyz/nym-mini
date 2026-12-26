@@ -1,0 +1,24 @@
+[package]
+name = "compat-tests"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+license = "MIT"
+publish = false
+description = "Tests that check nym-mini against the official Nym 4.0.0 code (no network needed)"
+
+# Empty [workspace]: keeps the official crates' hundreds of dependencies out of the main one.
+[workspace]
+
+[dev-dependencies]
+nym-mini = { path = "../../crates/nym-mini" }
+
+nym-crypto = { version = "=4.0.0", features = ["asymmetric", "rand"] }
+nym-gateway-requests = "=4.0.0"
+nym-sphinx = "=4.0.0"
+nym-task = "=4.0.0"
+
+futures = "0.3"
+rand = "0.10"
+tokio = { version = "1.47", features = ["macros", "net", "rt-multi-thread", "time"] }
+tokio-tungstenite = "0.30"

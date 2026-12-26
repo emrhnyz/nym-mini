@@ -1,0 +1,6 @@
+# Main workspace: the library and the demo for computers.
+# tools/ and firmware/ are left out on purpose, so their dependencies don't mix with these.
+[workspace]
+resolver = "2"
+members = ["crates/nym-mini", "crates/host-demo"]
+exclude = ["tools", "firmware"]

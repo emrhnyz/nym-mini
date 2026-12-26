@@ -1,0 +1,19 @@
+[package]
+name = "sdk-receiver"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+license = "MIT"
+publish = false
+description = "Reference client built on the official nym-sdk: sends a message to itself or listens for messages"
+
+# Empty [workspace]: this tool stays out of the main workspace so its dependencies don't mix with it.
+[workspace]
+
+[dependencies]
+# Default features are off: we don't need SOCKS5, the VPN tunnel, paid bandwidth and so on.
+# fs-storage: saves the keys to disk, so our Nym address stays the same on every run.
+# tls-aws-lc-rs: crypto library for HTTPS/WSS; the sdk requires us to pick one.
+nym-sdk = { version = "=4.0.0", default-features = false, features = ["fs-storage", "tls-aws-lc-rs"] }
+tokio = { version = "1.47", features = ["macros", "rt-multi-thread", "signal", "time"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

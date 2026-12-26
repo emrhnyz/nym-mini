@@ -1,0 +1,11 @@
+# Copy this file to "settings.secret" and fill it in.
+# settings.secret stays out of git (*.secret is in .gitignore).
+
+# Name of your Wi-Fi network. It must be 2.4 GHz; the ESP32 does not see 5 GHz.
+wifi_name =
+
+# Wi-Fi password. Leave it empty for an open network.
+wifi_password =
+
+# Nym address that receives the messages (tools/sdk-receiver prints its address at startup).
+recipient =

@@ -1,0 +1,48 @@
+[package]
+name = "firmware"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+license = "MIT"
+publish = false
+description = "ESP32 programs that use nym-mini"
+default-run = "messages"
+
+# Empty [workspace]: the ESP32 uses its own compiler, so this stays out of the main workspace.
+[workspace]
+
+[lib]
+harness = false
+
+# Measures how long the cryptography takes and how much memory is left.
+[[bin]]
+name = "benchmark"
+path = "src/bin/benchmark.rs"
+harness = false
+
+# Sends 20 messages through Nym.
+[[bin]]
+name = "messages"
+path = "src/bin/messages.rs"
+harness = false
+
+[profile.release]
+# "s" (small code) on purpose: opt-level 3 made building a packet 6% slower, because the
+# larger code does not fit in the flash cache (measured on an ESPDuino-32).
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+
+[dependencies]
+nym-mini = { path = "../crates/nym-mini" }
+esp-idf-svc = "0.54"
+rand = "0.10"
+ed25519-dalek = "3.0"
+x25519-dalek = { version = "3.0", features = ["static_secrets"] }
+
+# Not used directly. libc 0.2.192 does not build with esp-idf-sys 0.39.0
+# (https://github.com/esp-rs/esp-idf/issues/673). Remove this line once that is released.
+libc = "=0.2.191"
+
+[build-dependencies]
+embuild = "0.33.7"

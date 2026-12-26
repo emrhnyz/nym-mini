@@ -1,0 +1,17 @@
+# Build output
+target/
+
+# Private keys and Nym identity: NEVER share these
+/tools/sdk-receiver/identity/
+
+# Local settings such as the Wi-Fi password
+.env
+*.secret
+
+# Python
+__pycache__/
+
+# Working notes that are not part of the public project
+/CLAUDE.md
+/docs/gunluk.md
+/docs/hibe/
